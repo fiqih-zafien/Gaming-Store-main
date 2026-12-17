@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=BBH+Sans+Bogle&family=BBH+Sans+Hegarty&family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/assets/css/demo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" />
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>FRYN.COM | Products</title>
+</head>
+<body class="text-white font-jost">
+    <!-- Mobile Sticky Header -->
+    <div class="sticky top-0 z-50 border-b lg:hidden bg-[#2d1b4e]/95 backdrop-blur-lg border-[#8a2be2]/30">
+        <div class="flex items-center gap-3 px-4 py-3">
+            <a href="/index.html" class="flex items-center justify-center w-10 h-10 transition border rounded-full cursor-pointer bg-white/10 hover:bg-white/20 border-white/20">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="relative flex-1">
+                <form action="/pages/products/index.html" method="GET" class="relative">
+                    <input type="text" name="q" id="mobileSearchInput" placeholder="Search products..." class="w-full px-4 py-2.5 pr-10 text-sm text-white border rounded-full bg-white/10 border-[#8a2be2]/30 focus:outline-none focus:border-[#8a2be2]">
+                    <button type="submit" class="absolute -translate-y-1/2 right-3 top-1/2">
+                        <i class="text-gray-400 fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Header -->
+    <nav class="hidden lg:block bg-[#11042A] shadow-md px-4 py-2 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between my-4">
+                <a href="/index.html" class="flex items-center space-x-2">
+                    <img src="/assets/images/icons/logo.png" alt="Logo" class="h-12 w-auto" />
+                    <span class="text-xl font-bold bg-linear-to-r from-yellow-500 via-orange-400 to-purple-500 bg-clip-text text-transparent">FRYN.COM</span>
+                </a>
+                <div class="flex items-center space-x-4">
+                    <a href="/pages/login.html" class="bg-purple-500 text-white px-4 py-3 rounded-xl hover:bg-purple-800 text-sm font-semibold">Login</a>
+                    <a href="/pages/register.html" class="px-4 py-3 rounded-xl border border-purple-500 hover:bg-purple-600/20 text-sm font-semibold transition">Register</a>
+                </div>
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <ul class="flex">
+                    <li><a href="/pages/products/index.html?type=account" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-4 px-8 transition inline-block"><i class="ri-account-box-line text-xl"></i> Account</a></li>
+                    <li><a href="/pages/products/index.html?type=ingame" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-4 px-8 transition inline-block"><i class="ri-sword-line text-xl"></i> In-Game Items</a></li>
+                    <li><a href="/pages/products/index.html?type=topup" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-4 px-8 transition inline-block"><i class="ri-wallet-line text-xl"></i> Top-ups</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero spacing (breadcrumb/title/description removed for a cleaner layout; navbar handles navigation) -->
+    <div class="pt-8 lg:pt-10"></div>
+
+    <!-- Main Container -->
+    <div class="px-4 mx-auto lg:px-8 max-w-7xl">
+        <div class="mb-8 lg:hidden">
+            <div class="flex items-center gap-2">
+                <button onclick="toggleMobileFilter()" class="flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition border rounded-full bg-white/10 border-[#8a2be2]/30 hover:bg-white/20">
+                    <i class="fas fa-filter"></i>
+                    <span>Filter</span>
+                </button>
+                <div class="relative">
+                    <select id="mobileSortSelect" onchange="window.demoSortProducts && window.demoSortProducts(this.value)" class="px-4 py-3 pr-8 text-sm font-semibold text-white transition border rounded-full appearance-none cursor-pointer bg-white/10 border-[#8a2be2]/30 hover:bg-white/20 focus:outline-none">
+                        <option value="newest" class="bg-[#1a0b2e]">Newest</option>
+                        <option value="oldest" class="bg-[#1a0b2e]">Oldest</option>
+                        <option value="popular" class="bg-[#1a0b2e]">Popular</option>
+                        <option value="price-low" class="bg-[#1a0b2e]">Price: Low</option>
+                        <option value="price-high" class="bg-[#1a0b2e]">Price: High</option>
+                    </select>
+                    <i class="absolute text-xs -translate-y-1/2 pointer-events-none fas fa-chevron-down right-3 top-1/2"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-[240px_1fr] lg:gap-8">
+            <!-- Desktop Sidebar Filters -->
+            <aside class="hidden lg:block sticky top-24 h-fit bg-[#2d1b4e]/90 rounded-2xl p-6 border border-[#8a2be2]/30">
+                <h3 class="mb-5 text-lg font-bold text-[#8a2be2]">Filters</h3>
+                <div class="mb-6">
+                    <div class="mb-3 text-sm font-semibold">Seller Status</div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <input type="checkbox" id="chkOnline" class="w-4 h-4 demo-checkbox cursor-pointer">
+                        <label for="chkOnline" class="text-sm text-gray-300 cursor-pointer">Online Sellers Only</label>
+                    </div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <input type="checkbox" id="chkPremium" class="w-4 h-4 demo-checkbox cursor-pointer">
+                        <label for="chkPremium" class="text-sm text-gray-300 cursor-pointer">Premium Sellers</label>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <div class="mb-3 text-sm font-semibold">Sort By</div>
+                    <select id="sortPrice" class="w-full bg-[#1a0b2e] border border-[#8a2be2]/30 text-white px-3 py-2.5 rounded-lg text-sm cursor-pointer mb-2">
+                        <option value="">Price: Any</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                    </select>
+                    <select id="sortOrder" class="w-full bg-[#1a0b2e] border border-[#8a2be2]/30 text-white px-3 py-2.5 rounded-lg text-sm cursor-pointer">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+                <div class="p-3 rounded-lg bg-white/5 text-xs text-gray-400">
+                    <i class="fas fa-info-circle mr-1 text-[#8a2be2]"></i>
+                    Ini adalah demo statis. Filter lanjutan hanya simulasi visual.
+                </div>
+            </aside>
+
+            <!-- Products Area -->
+            <div>
+                <div class="hidden lg:flex items-center justify-between pb-4 mb-6 border-b border-[#8a2be2]/20">
+                    <div class="text-gray-400"><span id="resultsCount" class="font-semibold text-white">0</span> products found</div>
+                    <div class="text-sm text-gray-400" id="sectionTitle">All Products for Sale</div>
+                </div>
+
+                <!-- Desktop Grid -->
+                <div class="hidden gap-5 lg:grid md:grid-cols-2 xl:grid-cols-4" id="productsGridDesktop">
+                    <!-- rendered -->
+                </div>
+
+                <!-- Mobile Grid -->
+                <div class="grid grid-cols-2 gap-3 lg:hidden" id="productsGridMobile">
+                    <!-- rendered -->
+                </div>
+
+                <div id="noResults" style="display:none" class="col-span-full py-16 text-center">
+                    <div class="text-6xl mb-4">🔍</div>
+                    <p class="text-xl text-gray-400">No products found</p>
+                    <p class="mt-2 text-sm text-gray-500">Try a different search or filter</p>
+                    <a href="/pages/products/index.html" class="inline-block mt-5 px-5 py-2.5 rounded-xl bg-[#8a2be2] hover:bg-[#7326c4] font-semibold text-sm">View All Products</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Games / Browse by Game (below products, matches Blade layout) -->
+    <section class="px-4 mt-12 mb-8 lg:mt-16 lg:px-8">
+        <div class="mx-auto max-w-7xl">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-xl font-bold lg:text-2xl">Top Games</h2>
+                <a href="/pages/browse.html" class="flex items-center gap-2 px-4 py-2 text-xs font-semibold transition border-2 lg:text-sm rounded-xl border-[#8a2be2] text-[#8a2be2] hover:bg-[#8a2be2] hover:text-white">
+                    Browse All
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="flex flex-wrap gap-3 sm:gap-4" id="topGamesGrid">
+                <!-- rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Filter Modal -->
+    <div id="mobileFilterModal" class="hidden fixed inset-0 z-[100]">
+        <div class="absolute inset-0 bg-black/70" onclick="toggleMobileFilter()"></div>
+        <div class="absolute bottom-0 left-0 right-0 bg-[#1a0b2e] rounded-t-3xl border-t border-[#8a2be2]/30 max-h-[80vh] overflow-y-auto">
+            <div class="sticky top-0 bg-[#1a0b2e] px-5 py-4 border-b border-[#8a2be2]/20 flex items-center justify-between">
+                <h3 class="text-lg font-bold">Filters</h3>
+                <button onclick="toggleMobileFilter()" class="flex items-center justify-center w-10 h-10 rounded-full bg-white/10">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-6">
+                <div>
+                    <div class="mb-3 text-sm font-semibold">Seller Status</div>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="modalOnline" class="w-5 h-5 demo-checkbox cursor-pointer"><span class="text-sm text-gray-300">Online Sellers Only</span></label>
+                        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" id="modalPremium" class="w-5 h-5 demo-checkbox cursor-pointer"><span class="text-sm text-gray-300">Premium Sellers</span></label>
+                    </div>
+                </div>
+                <div class="p-3 rounded-lg bg-white/5 text-xs text-gray-400">
+                    Demo statis: filter seller hanya tampilan. Sort dan pencarian aktif.
+                </div>
+            </div>
+            <div class="sticky bottom-0 bg-[#1a0b2e] p-5 border-t border-[#8a2be2]/20">
+                <button onclick="toggleMobileFilter()" class="w-full py-3.5 font-bold rounded-xl bg-linear-to-br from-[#8a2be2] to-[#ff1493]">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-gray-300 pt-12 pb-10 mt-20 border-t-2 border-[#8a2be2]/30 bg-[#1a0b2e]/95">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <a href="/index.html" class="flex items-center space-x-2">
+                        <img src="/assets/images/icons/logo.png" alt="Logo" class="h-12 w-auto" />
+                        <span class="text-xl font-bold bg-linear-to-r from-yellow-500 via-orange-400 to-purple-500 bg-clip-text text-transparent">FRYN.COM</span>
+                    </a>
+                    <p class="mt-4 text-md leading-relaxed">Trading platform for gamers all over the world</p>
+                    <div class="flex gap-4 items-center mt-6">
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-facebook-fill"></i></a></div>
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-instagram-fill"></i></a></div>
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-twitter-fill"></i></a></div>
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-youtube-fill"></i></a></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 font-bold">
+                    <div class="md:col-span-2 md:max-w-lg">
+                        <h3 class="text-xl font-semibold text-white mb-4">Buy & Sell</h3>
+                        <ul class="space-y-3 text-md warna-text">
+                            <li><a href="#" class="hover:text-white cursor-pointer">FRYN Guarante</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Buying Question</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Selling Question</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Why Sell With Us?</a></li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-2 md:max-w-lg">
+                        <h3 class="text-xl font-semibold text-white mb-4">Resources</h3>
+                        <ul class="space-y-3 text-md warna-text">
+                            <li><a href="#" class="hover:text-white cursor-pointer">About Us</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Contact Us</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8"></div>
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+                <div class="warna-text">
+                    <p class="text-md">© 2025 PAK DE PAK LEK. • Terms • Privacy</p>
+                    <p class="text-sm mt-2">Version: <span>192.168.1.1</span> - KAJSDO<br>Last Updated: 19/11/2025 12:51</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <img src="/assets/images/icons/qris.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bca.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bri.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bni.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/indomaret.svg" class="h-8 w-14 p-1 rounded-sm bg-white object-cover">
+                    <img src="/assets/images/icons/alfa.svg" class="h-8 w-14 p-1 rounded-sm bg-white object-cover">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileFilter() {
+            const modal = document.getElementById('mobileFilterModal');
+            modal.classList.toggle('hidden');
+            document.body.style.overflow = modal.classList.contains('hidden') ? '' : 'hidden';
+        }
+    </script>
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/demo-data.js?v=2" defer></script>
+    <script src="/assets/js/render.js?v=2" defer></script>
+    <script src="/assets/js/demo.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.DemoRender) {
+                window.DemoRender.initProducts();
+                // also render top games
+                var cats = (window.DEMO_DATA && window.DEMO_DATA.categories) || [];
+                var top = document.getElementById('topGamesGrid');
+                if (top) {
+                    top.innerHTML = cats.slice(0,8).map(function(c){
+                        return '<a href="/pages/products/index.html?category='+encodeURIComponent(c.slug)+'" class="group flex flex-col items-center gap-2 w-16 sm:w-20 shrink-0">'+
+                          '<div class="relative w-full aspect-square overflow-hidden rounded-xl border-2 border-[#8a2be2]/20 group-hover:border-[#8a2be2] transition-all">'+
+                            (c.icon ? '<img src="'+c.icon+'" alt="'+c.name+'" class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105" onerror="window.demoCategoryFallback(this)">' : '<div class="w-full h-full bg-linear-to-br from-[#2d1b4e] to-purple-900 flex items-center justify-center text-2xl">🎮</div>')+
+                            '<div class="absolute inset-0 bg-linear-to-t from-black/40 to-transparent"></div>'+
+                          '</div>'+
+                          '<span class="w-full text-[10px] sm:text-xs font-medium leading-tight text-center text-gray-300 group-hover:text-white" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+c.name+'</span>'+
+                        '</a>';
+                    }).join('');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

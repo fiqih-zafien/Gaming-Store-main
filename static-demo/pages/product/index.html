@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=BBH+Sans+Bogle&family=BBH+Sans+Hegarty&family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/assets/css/demo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" />
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>FRYN.COM | Product Detail</title>
+    <style>
+        .gallery-main { transition: opacity 0.3s ease; }
+        .gallery-main.fade-out { opacity: 0; }
+    </style>
+</head>
+<body class="text-white font-jost">
+    <!-- Mobile Sticky Header -->
+    <div class="sticky top-0 z-50 border-b lg:hidden bg-[#2d1b4e]/95 backdrop-blur-lg border-[#8a2be2]/30">
+        <div class="flex items-center justify-between px-4 py-3">
+            <a href="/pages/products/index.html" class="flex items-center justify-center w-10 h-10 transition border rounded-full cursor-pointer bg-white/10 hover:bg-white/20 border-white/20">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="flex items-center gap-2">
+                <button onclick="window.demoToast && window.demoToast('Fitur favorit tidak aktif di demo statis.')" class="flex items-center justify-center w-10 h-10 transition border rounded-full cursor-pointer bg-white/10 hover:bg-white/20 border-white/20">
+                    <i class="far fa-heart"></i>
+                </button>
+                <button onclick="shareProduct()" class="flex items-center justify-center w-10 h-10 transition border rounded-full cursor-pointer bg-white/10 hover:bg-white/20 border-white/20">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Header -->
+    <nav class="hidden lg:block bg-[#11042A] shadow-md px-4 py-2 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center justify-between my-4">
+                <a href="/index.html" class="flex items-center space-x-2">
+                    <img src="/assets/images/icons/logo.png" alt="Logo" class="h-12 w-auto" />
+                    <span class="text-xl font-bold bg-linear-to-r from-yellow-500 via-orange-400 to-purple-500 bg-clip-text text-transparent">FRYN.COM</span>
+                </a>
+                <div class="flex items-center space-x-4">
+                    <a href="/pages/login.html" class="bg-purple-500 text-white px-4 py-3 rounded-xl hover:bg-purple-800 text-sm font-semibold">Login</a>
+                    <a href="/pages/register.html" class="px-4 py-3 rounded-xl border border-purple-500 hover:bg-purple-600/20 text-sm font-semibold transition">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="min-h-screen">
+        <div class="px-4 py-4 mx-auto lg:px-8 lg:py-8 max-w-7xl">
+            <!-- Breadcrumb -->
+            <nav class="items-center hidden gap-2 mb-6 text-sm text-gray-400 lg:flex">
+                <a href="/index.html" class="hover:text-white transition">Home</a>
+                <i class="fas fa-chevron-right text-[10px]"></i>
+                <a href="/pages/products/index.html" class="hover:text-white transition">Products</a>
+                <i class="fas fa-chevron-right text-[10px]"></i>
+                <span id="productCategory" class="text-[#8a2be2] font-semibold">Category</span>
+            </nav>
+
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+                <!-- Left Column -->
+                <div class="space-y-4 lg:col-span-2 lg:space-y-6">
+                    <!-- Gallery -->
+                    <div class="overflow-hidden border rounded-xl lg:rounded-2xl bg-[#2d1b4e]/90 border-[#8a2be2]/30">
+                        <div class="relative aspect-square lg:aspect-auto lg:h-[420px] bg-linear-to-br from-[#2d1b4e] to-purple-900">
+                            <img id="productImage" src="" alt="Product" class="object-cover w-full h-full gallery-main">
+                            <div class="absolute flex gap-2 top-3 left-3 lg:top-4 lg:left-4">
+                                <span class="px-3 py-1 text-xs font-bold text-white rounded-full lg:px-4 lg:py-1.5 lg:text-sm bg-linear-to-r from-green-500 to-emerald-600">
+                                    <i class="mr-1 fas fa-check-circle"></i>Verified
+                                </span>
+                                <span id="productTypeLabel" class="px-3 py-1 text-xs font-bold text-white rounded-full lg:px-4 lg:py-1.5 lg:text-sm bg-linear-to-r from-[#8a2be2] to-[#ff1493]">Game Account</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Title & Price -->
+                    <div class="p-4 border lg:p-6 rounded-xl lg:rounded-2xl bg-[#2d1b4e]/90 border-[#8a2be2]/30">
+                        <div class="flex items-start justify-between gap-3 mb-3 lg:mb-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="px-2 py-1 text-xs font-semibold text-green-400 rounded-full lg:px-3 bg-green-500/20">In Stock</span>
+                                    <span id="stockCount" class="text-xs text-gray-400 lg:text-sm">1 Available</span>
+                                </div>
+                                <h1 id="productTitle" class="text-xl font-bold leading-tight lg:text-3xl md:text-2xl">Loading product...</h1>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-baseline gap-2 mb-4 lg:gap-3 lg:mb-6">
+                            <span id="productPrice" class="text-2xl font-bold text-yellow-400 lg:text-4xl">Rp 0</span>
+                            <span id="productOldPrice" class="text-base text-gray-500 line-through lg:text-xl"></span>
+                            <span id="productDiscount" class="px-2 py-1 text-xs font-bold text-red-400 rounded-lg lg:text-sm bg-red-500/20"></span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 border-t lg:gap-4 lg:p-4 border-[#8a2be2]/20 bg-white/5 rounded-xl">
+                            <div class="flex items-center justify-center text-xl text-white rounded-full w-11 h-11 lg:w-14 lg:h-14 lg:text-2xl bg-linear-to-br from-[#8a2be2] to-[#ff1493] shrink-0">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span id="sellerName" class="font-semibold truncate">Seller</span>
+                                    <span class="hidden px-2 py-0.5 text-xs font-semibold text-yellow-400 rounded-full sm:inline-block bg-yellow-400/20">
+                                        <i class="mr-1 fas fa-crown"></i>Premium
+                                    </span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 text-xs text-gray-400 lg:gap-3 lg:text-sm">
+                                    <span class="flex items-center gap-1"><i class="text-yellow-400 fas fa-star"></i> <span id="sellerRating">0.0</span></span>
+                                    <span class="hidden sm:inline">•</span>
+                                    <span class="flex items-center gap-1"><span class="w-2 h-2 bg-green-400 rounded-full"></span> <span id="sellerStatus">Online</span></span>
+                                </div>
+                            </div>
+                            <a href="#" onclick="event.preventDefault(); window.demoToast && window.demoToast('Chat seller tidak tersedia di demo statis.');" class="px-3 py-2 lg:px-5 lg:py-2.5 text-xs lg:text-sm font-semibold transition border-2 rounded-lg border-[#8a2be2] text-[#8a2be2] hover:bg-[#8a2be2] hover:text-white shrink-0">
+                                <i class="mr-1 fas fa-comment-dots"></i><span class="hidden sm:inline">Chat</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="p-4 border lg:p-6 rounded-xl lg:rounded-2xl bg-[#2d1b4e]/90 border-[#8a2be2]/30">
+                        <h2 class="flex items-center gap-2 mb-4 text-lg font-bold lg:text-xl lg:mb-5">
+                            <i class="fas fa-file-alt text-[#8a2be2]"></i> Product Description
+                        </h2>
+                        <div class="space-y-4 text-sm leading-relaxed text-gray-300 lg:text-base">
+                            <p id="productDescription">Loading description...</p>
+                            <div class="p-4 mt-2 border-l-4 rounded-r-lg bg-[#8a2be2]/10 border-[#8a2be2]">
+                                <p class="font-semibold text-white mb-1"><i class="mr-2 fas fa-info-circle"></i>Demo Note</p>
+                                <p class="text-sm text-gray-300">Ini adalah halaman detail statis untuk preview portfolio. Data, stok, dan aksi transaksi bersifat simulasi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specifications -->
+                    <div class="p-4 border lg:p-6 rounded-xl lg:rounded-2xl bg-[#2d1b4e]/90 border-[#8a2be2]/30">
+                        <h2 class="flex items-center gap-2 mb-4 text-lg font-bold lg:text-xl lg:mb-5">
+                            <i class="fas fa-list-ul text-[#8a2be2]"></i> Specifications
+                        </h2>
+                        <div id="specGrid" class="grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
+                            <!-- rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Reviews -->
+                    <div class="p-4 border lg:p-6 rounded-xl lg:rounded-2xl bg-[#2d1b4e]/90 border-[#8a2be2]/30">
+                        <h2 class="flex items-center gap-2 mb-4 text-lg font-bold lg:text-xl lg:mb-5">
+                            <i class="fas fa-star text-[#8a2be2]"></i> Reviews & Ratings
+                        </h2>
+                        <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 p-4 lg:p-6 mb-6 rounded-xl bg-[#8a2be2]/10">
+                            <div class="text-center">
+                                <div class="text-4xl lg:text-5xl font-bold text-[#8a2be2]">4.8</div>
+                                <div class="flex justify-center gap-1 my-2 text-yellow-400">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <div class="text-xs text-gray-400 lg:text-sm">Based on 24 reviews</div>
+                            </div>
+                            <div class="flex-1 w-full space-y-2">
+                                <div class="flex items-center gap-3 text-sm"><span class="w-12 text-gray-400">5 star</span><div class="flex-1 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-linear-to-r from-[#8a2be2] to-[#ff1493]" style="width:75%"></div></div><span class="w-8 text-right text-gray-400">18</span></div>
+                                <div class="flex items-center gap-3 text-sm"><span class="w-12 text-gray-400">4 star</span><div class="flex-1 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-linear-to-r from-[#8a2be2] to-[#ff1493]" style="width:17%"></div></div><span class="w-8 text-right text-gray-400">4</span></div>
+                                <div class="flex items-center gap-3 text-sm"><span class="w-12 text-gray-400">3 star</span><div class="flex-1 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-linear-to-r from-[#8a2be2] to-[#ff1493]" style="width:8%"></div></div><span class="w-8 text-right text-gray-400">2</span></div>
+                                <div class="flex items-center gap-3 text-sm"><span class="w-12 text-gray-400">2 star</span><div class="flex-1 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-linear-to-r from-[#8a2be2] to-[#ff1493]" style="width:0%"></div></div><span class="w-8 text-right text-gray-400">0</span></div>
+                                <div class="flex items-center gap-3 text-sm"><span class="w-12 text-gray-400">1 star</span><div class="flex-1 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-linear-to-r from-[#8a2be2] to-[#ff1493]" style="width:0%"></div></div><span class="w-8 text-right text-gray-400">0</span></div>
+                            </div>
+                        </div>
+                        <div id="reviewsContainer" class="space-y-4"></div>
+                        <div class="mt-6 text-center">
+                            <button id="showMoreBtn" style="display:none" class="px-6 py-2.5 text-sm font-semibold transition border-2 rounded-xl border-[#8a2be2] text-[#8a2be2] hover:bg-[#8a2be2] hover:text-white">Show More Reviews</button>
+                        </div>
+                    </div>
+
+                    <!-- More from seller / related -->
+                    <div class="p-4 border lg:p-6 rounded-xl lg:rounded-2xl bg-[#2d1b4e]/90 border-[#8a2be2]/30">
+                        <h2 class="flex items-center gap-2 mb-5 text-lg font-bold lg:text-xl">
+                            <i class="fas fa-box-open text-[#8a2be2]"></i> Related Products
+                        </h2>
+                        <div id="relatedGrid" class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Purchase Card -->
+                <div class="hidden lg:block lg:col-span-1">
+                    <div class="sticky p-6 border top-24 rounded-2xl bg-[#2d1b4e]/90 border-[#8a2be2]/30">
+                        <div class="mb-5 text-3xl font-bold text-yellow-400" id="desktopPriceDisplay"><span id="desktopPriceMirror"></span></div>
+                        <div class="space-y-3 mb-5">
+                            <div class="flex justify-between py-2 border-b border-[#8a2be2]/20 text-sm">
+                                <span class="text-gray-400">Price per item</span>
+                                <span class="font-semibold" id="productPriceCopy">-</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2 border-b border-[#8a2be2]/20 text-sm">
+                                <span class="text-gray-400">Quantity</span>
+                                <div class="flex items-center gap-3">
+                                    <button onclick="window.demoDecrease && window.demoDecrease()" class="flex items-center justify-center w-8 h-8 transition border rounded-lg cursor-pointer bg-white/10 border-[#8a2be2]/30 hover:bg-[#8a2be2]/30">
+                                        <i class="text-xs fas fa-minus"></i>
+                                    </button>
+                                    <span id="quantity" class="w-6 font-semibold text-center">1</span>
+                                    <button onclick="window.demoIncrease && window.demoIncrease()" class="flex items-center justify-center w-8 h-8 transition border rounded-lg cursor-pointer bg-white/10 border-[#8a2be2]/30 hover:bg-[#8a2be2]/30">
+                                        <i class="text-xs fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-[#8a2be2]/20 text-sm">
+                                <span class="text-gray-400">Service Fee</span>
+                                <span class="font-semibold text-green-400">FREE</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between py-4 mb-5 border-t-2 border-[#8a2be2]">
+                            <span class="font-semibold">Total</span>
+                            <span id="desktopTotalPrice" class="text-2xl font-bold text-yellow-400">Rp 0</span>
+                        </div>
+                        <div class="space-y-3">
+                            <button onclick="window.demoToast && window.demoToast('Pembelian tidak aktif di demo statis. Ini hanya preview tampilan.')" class="w-full py-4 text-base font-bold transition transform shadow-lg cursor-pointer rounded-xl bg-linear-to-br from-[#8a2be2] to-[#ff1493] hover:-translate-y-1 hover:shadow-[#8a2be2]/50">
+                                <i class="mr-2 fas fa-shopping-cart"></i>Buy Now
+                            </button>
+                            <button onclick="window.demoToast && window.demoToast('Tambah ke keranjang tidak aktif di demo statis.')" class="w-full py-4 text-base font-bold text-[#8a2be2] transition border-2 cursor-pointer border-[#8a2be2] rounded-xl hover:bg-[#8a2be2]/10">
+                                <i class="mr-2 fas fa-cart-plus"></i>Add to Cart
+                            </button>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-[#8a2be2]/20 space-y-3">
+                            <div class="flex items-center gap-3 text-sm text-gray-400">
+                                <i class="fas fa-shield-alt text-green-400 w-5 text-center"></i>
+                                <span>100% Secure Transaction</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-400">
+                                <i class="fas fa-bolt text-yellow-400 w-5 text-center"></i>
+                                <span id="deliveryTime">Instant Delivery</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-gray-400">
+                                <i class="fas fa-headset text-[#8a2be2] w-5 text-center"></i>
+                                <span>24/7 Customer Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 border-t lg:hidden bg-[#1a0b2e]/95 backdrop-blur-lg border-[#8a2be2]/30 safe-area-pb">
+        <div class="px-4 py-3">
+            <div class="flex items-center gap-3">
+                <div class="flex-1 min-w-0">
+                    <div class="text-xs text-gray-400">Total Price</div>
+                    <div id="mobileTotalPrice" class="text-xl font-bold text-yellow-400 truncate">Rp 0</div>
+                </div>
+                <button onclick="window.demoToast && window.demoToast('Tambah ke keranjang tidak aktif di demo statis.')" class="flex items-center justify-center w-12 h-12 transition border-2 rounded-xl border-[#8a2be2] text-[#8a2be2] hover:bg-[#8a2be2]/10 shrink-0">
+                    <i class="text-lg fas fa-cart-plus"></i>
+                </button>
+                <button onclick="window.demoToast && window.demoToast('Pembelian tidak aktif di demo statis. Ini hanya preview tampilan.')" class="px-6 py-3.5 font-bold transition rounded-xl bg-linear-to-br from-[#8a2be2] to-[#ff1493] hover:shadow-lg hover:shadow-[#8a2be2]/30 shrink-0">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="h-24 lg:hidden"></div>
+
+    <footer class="text-gray-300 pt-12 pb-10 mt-10 border-t-2 border-[#8a2be2]/30 bg-[#1a0b2e]/95 mb-20 lg:mb-0">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+                <div class="warna-text">
+                    <p class="text-md">© 2025 PAK DE PAK LEK. • Terms • Privacy</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <img src="/assets/images/icons/qris.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bca.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bri.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bni.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function shareProduct() {
+            if (navigator.share) {
+                navigator.share({ title: document.getElementById('productTitle').textContent, url: window.location.href });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                window.demoToast && window.demoToast('Link copied to clipboard!');
+            }
+        }
+    </script>
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/demo-data.js?v=2" defer></script>
+    <script src="/assets/js/render.js?v=2" defer></script>
+    <script src="/assets/js/demo.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.DemoRender) window.DemoRender.initDetail();
+        });
+    </script>
+</body>
+</html>

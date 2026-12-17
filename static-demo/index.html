@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="id" id="home-html">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/x-icon" href="/assets/images/icons/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=BBH+Sans+Bogle&family=BBH+Sans+Hegarty&family=Jost:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/app.css">
+    <link rel="stylesheet" href="/assets/css/demo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" />
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>FRYN.COM | Gaming Marketplace</title>
+</head>
+<body class="text-white font-jost">
+    <nav class="bg-[#11042A] shadow-md px-4 py-2 text-white">
+        <!-- Desktop & Tablet Header -->
+        <div class="hidden md:block">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between my-4">
+                    <a href="/index.html" class="flex items-center space-x-2">
+                        <img src="/assets/images/icons/logo.png" alt="Logo" class="h-12 w-auto" />
+                        <span class="text-xl font-bold bg-linear-to-r from-yellow-500 via-orange-400 to-purple-500 bg-clip-text text-transparent">FRYN.COM</span>
+                    </a>
+                    <div class="flex items-center space-x-4">
+                        <a href="/pages/login.html" class="bg-purple-500 text-white px-4 py-3 rounded-xl hover:bg-purple-800 text-sm font-semibold">Login</a>
+                        <a href="/pages/register.html" class="px-4 py-3 rounded-xl border border-purple-500 hover:bg-purple-600/20 text-sm font-semibold transition">Register</a>
+                    </div>
+                </div>
+                <div class="max-w-6xl mx-auto">
+                    <ul class="flex">
+                        <li><a href="/pages/products/index.html?type=account" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-4 px-8 transition inline-block"><i class="ri-account-box-line text-xl"></i> Account</a></li>
+                        <li><a href="/pages/products/index.html?type=ingame" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-4 px-8 transition inline-block"><i class="ri-sword-line text-xl"></i> In-Game Items</a></li>
+                        <li><a href="/pages/products/index.html?type=topup" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-4 px-8 transition inline-block"><i class="ri-wallet-line text-xl"></i> Top-ups</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden block">
+            <div class="flex items-center justify-between py-2">
+                <a href="/index.html" class="flex items-center space-x-2">
+                    <img src="/assets/images/icons/logo.png" alt="Logo" class="h-10 w-auto" />
+                    <span class="text-lg font-bold bg-linear-to-r from-yellow-500 via-orange-400 to-purple-500 bg-clip-text text-transparent">FRYN.COM</span>
+                </a>
+                <button id="mobile-menu-toggle" class="text-white text-3xl focus:outline-none"><i class="ri-menu-line"></i></button>
+            </div>
+            <div id="mobile-menu" class="hidden flex flex-col gap-2 bg-[#1a0b2e] rounded-lg shadow-lg p-4 mt-2 z-50">
+                <a href="/pages/login.html" class="bg-purple-500 text-white px-4 py-3 rounded-xl hover:bg-purple-800 text-sm font-semibold block">Login</a>
+                <a href="/pages/register.html" class="px-4 py-3 rounded-xl border border-purple-500 hover:bg-purple-600/20 text-sm font-semibold transition block">Register</a>
+                <hr class="my-2 border-purple-700/30">
+                <a href="/pages/products/index.html?type=account" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-3 transition block"><i class="ri-account-box-line text-xl"></i> Account</a>
+                <a href="/pages/products/index.html?type=ingame" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-3 transition block"><i class="ri-sword-line text-xl"></i> In-Game Items</a>
+                <a href="/pages/products/index.html?type=topup" class="hover:text-orange-300 border-b-2 border-transparent hover:border-orange-300 hover:bg-purple-800/5 p-3 transition block"><i class="ri-wallet-line text-xl"></i> Top-ups</a>
+            </div>
+            <script>
+              document.addEventListener('DOMContentLoaded', function() {
+                const toggle = document.getElementById('mobile-menu-toggle');
+                const menu = document.getElementById('mobile-menu');
+                if (toggle && menu) {
+                  toggle.addEventListener('click', function() { menu.classList.toggle('hidden'); });
+                }
+              });
+            </script>
+        </div>
+    </nav>
+
+    <div class="min-h-screen">
+        <!-- Banner -->
+        <div id="default-carousel" class="relative w-full" data-carousel="slide">
+            <div class="relative overflow-hidden h-35 md:h-70">
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="/assets/images/banners/banner1.webp" class="absolute block object-cover w-full h-full" alt="Gaming Banner 1">
+                    <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute inset-0 z-10 flex items-center justify-center">
+                        <h1 class="px-2 text-2xl font-bold text-center text-white font-roboto md:text-6xl md:px-4 md:text-4xl">Buy & Sell Gaming Items</h1>
+                    </div>
+                </div>
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="/assets/images/banners/banner2.webp" class="absolute block object-cover w-full h-full" alt="Gaming Banner 2">
+                </div>
+                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                    <img src="/assets/images/banners/banner3.png" class="absolute block object-cover w-full h-full" alt="Gaming Banner 3">
+                    <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute inset-0 z-10 flex items-center justify-center">
+                        <h1 class="px-2 text-2xl font-bold text-center text-white font-bbhsansRoboto md:text-6xl md:px-4 md:text-4xl">Gaming Market Place For All Gamers</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute z-30 flex space-x-3 -translate-x-1/2 bottom-3 left-1/2 rtl:space-x-reverse">
+                <button type="button" class="w-2.5 h-2.5 rounded-full bg-white/60" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
+                <button type="button" class="w-2.5 h-2.5 rounded-full bg-white/60" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
+                <button type="button" class="w-2.5 h-2.5 rounded-full bg-white/60" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
+            </div>
+            <button type="button" class="absolute top-0 z-30 flex items-center justify-center h-full px-2 cursor-pointer start-0 group focus:outline-none" data-carousel-prev>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-2 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+                    <svg class="w-4 h-4 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
+                    <span class="sr-only">Previous</span>
+                </span>
+            </button>
+            <button type="button" class="absolute top-0 z-30 flex items-center justify-center h-full px-2 cursor-pointer end-0 group focus:outline-none" data-carousel-next>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-2 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+                    <svg class="w-4 h-4 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
+                    <span class="sr-only">Next</span>
+                </span>
+            </button>
+        </div>
+
+        <!-- search bar -->
+        <div class="relative z-40 flex justify-center mb-8 -mt-8">
+            <div class="relative w-full max-w-xl px-2 md:px-0">
+                <form action="/pages/products/index.html" method="GET" class="flex items-center">
+                    <div class="relative w-full">
+                        <input type="text" name="q" class="w-full pl-12 pr-4 py-4 md:py-6 rounded-full bg-[#1C093C] text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-yellow-500 border border-none shadow-xl text-base md:text-lg" placeholder="Search for games, in-game items, top-ups..." />
+                        <button type="submit" class="absolute left-0 top-0 h-full flex items-center px-3"><i class="text-gray-400 text-xl md:text-2xl ri-search-line"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Trending Games -->
+        <div class="px-6 mx-auto max-w-7xl">
+            <h2 class="mb-4 text-2xl font-semibold">Trending Games</h2>
+            <div class="grid xl:grid-cols-6 grid-cols-3 gap-5" id="trendingGrid">
+                <!-- Categories rendered by JS -->
+            </div>
+        </div>
+
+        <!-- How It Work -->
+        <div class="px-6 py-12 mx-auto max-w-7xl">
+            <h2 class="mb-10 text-2xl font-bold">How it Works?</h2>
+            <div class="grid grid-cols-2 gap-3 text-center md:gap-6 lg:grid-cols-4">
+                <div class="flex flex-col items-center bg-[#2d1b4e]/60 backdrop-blur-sm p-4 md:p-8 rounded-xl md:rounded-2xl border-2 border-[#8a2be2]/30 hover:border-[#8a2be2] transition-all group hover:-translate-y-2">
+                    <div class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 mb-3 md:mb-5 rounded-xl md:rounded-2xl bg-linear-to-br from-[#8a2be2] to-[#ff1493] shadow-lg group-hover:shadow-[#8a2be2]/50 transition-all"><i class="text-2xl md:text-4xl text-white ri-file-text-line"></i></div>
+                    <h3 class="mb-2 md:mb-3 text-sm md:text-lg font-bold text-white">Registration</h3>
+                    <p class="text-xs md:text-sm leading-relaxed text-gray-300 hidden md:block">Register for free to unlock more features</p>
+                </div>
+                <div class="flex flex-col items-center bg-[#2d1b4e]/60 backdrop-blur-sm p-4 md:p-8 rounded-xl md:rounded-2xl border-2 border-[#8a2be2]/30 hover:border-[#8a2be2] transition-all group hover:-translate-y-2">
+                    <div class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 mb-3 md:mb-5 rounded-xl md:rounded-2xl bg-linear-to-br from-[#8a2be2] to-[#ff1493] shadow-lg group-hover:shadow-[#8a2be2]/50 transition-all"><i class="text-2xl md:text-4xl text-white ri-bank-card-line"></i></div>
+                    <h3 class="mb-2 md:mb-3 text-sm md:text-lg font-bold text-white">Payment</h3>
+                    <p class="text-xs md:text-sm leading-relaxed text-gray-300 hidden md:block">Checkout with your preferred method</p>
+                </div>
+                <div class="flex flex-col items-center bg-[#2d1b4e]/60 backdrop-blur-sm p-4 md:p-8 rounded-xl md:rounded-2xl border-2 border-[#8a2be2]/30 hover:border-[#8a2be2] transition-all group hover:-translate-y-2">
+                    <div class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 mb-3 md:mb-5 rounded-xl md:rounded-2xl bg-linear-to-br from-[#8a2be2] to-[#ff1493] shadow-lg group-hover:shadow-[#8a2be2]/50 transition-all"><i class="text-2xl md:text-4xl text-white ri-mail-send-line"></i></div>
+                    <h3 class="mb-2 md:mb-3 text-sm md:text-lg font-bold text-white">Delivery</h3>
+                    <p class="text-xs md:text-sm leading-relaxed text-gray-300 hidden md:block">Wait for your order to be delivered (some types are instant)</p>
+                </div>
+                <div class="flex flex-col items-center bg-[#2d1b4e]/60 backdrop-blur-sm p-4 md:p-8 rounded-xl md:rounded-2xl border-2 border-[#8a2be2]/30 hover:border-[#8a2be2] transition-all group hover:-translate-y-2">
+                    <div class="flex items-center justify-center w-14 h-14 md:w-20 md:h-20 mb-3 md:mb-5 rounded-xl md:rounded-2xl bg-linear-to-br from-[#8a2be2] to-[#ff1493] shadow-lg group-hover:shadow-[#8a2be2]/50 transition-all"><i class="text-2xl md:text-4xl text-white ri-checkbox-line"></i></div>
+                    <h3 class="mb-2 md:mb-3 text-sm md:text-lg font-bold text-white">Confirmation</h3>
+                    <p class="text-xs md:text-sm leading-relaxed text-gray-300 hidden md:block">Validate delivery is made. The seller is only paid after this</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-gray-300 pt-12 pb-10 mt-20 border-t-2 border-[#8a2be2]/30 bg-[#1a0b2e]/95">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="">
+                    <a href="/index.html" class="flex items-center space-x-2">
+                        <img src="/assets/images/icons/logo.png" alt="Logo" class="h-12 w-auto" />
+                        <span class="text-xl font-bold bg-linear-to-r from-yellow-500 via-orange-400 to-purple-500 bg-clip-text text-transparent">FRYN.COM</span>
+                    </a>
+                    <p class="mt-4 text-md leading-relaxed">Trading platform for gamers all over the world</p>
+                    <div class="flex gap-4 items-center mt-6">
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-facebook-fill"></i></a></div>
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-instagram-fill"></i></a></div>
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-twitter-fill"></i></a></div>
+                        <div class="flex items-center justify-center w-10 h-10 transition-colors rounded-full cursor-pointer bg-[#8a2be2]/30 hover:bg-[#8a2be2]/60"><a href="#" class="text-2xl hover:text-white"><i class="ri-youtube-fill"></i></a></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 font-bold">
+                    <div class="md:col-span-2 md:max-w-lg">
+                        <h3 class="text-xl font-semibold text-white mb-4">Buy & Sell</h3>
+                        <ul class="space-y-3 text-md warna-text">
+                            <li><a href="#" class="hover:text-white cursor-pointer">FRYN Guarante</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Buying Question</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Selling Question</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Why Sell With Us?</a></li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-2 md:max-w-lg">
+                        <h3 class="text-xl font-semibold text-white mb-4">Resources</h3>
+                        <ul class="space-y-3 text-md warna-text">
+                            <li><a href="#" class="hover:text-white cursor-pointer">About Us</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Contact Us</a></li>
+                            <li><a href="#" class="hover:text-white cursor-pointer">Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8"></div>
+            <div class="flex flex-col md:flex-row justify-between gap-8">
+                <div class="warna-text">
+                    <p class="text-md">© 2025 PAK DE PAK LEK. • Terms • Privacy</p>
+                    <p class="text-sm mt-2">Version: <span>192.168.1.1</span> - KAJSDO<br>Last Updated: 19/11/2025 12:51</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <img src="/assets/images/icons/qris.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bca.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bri.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/bni.svg" class="h-8 w-14 p-1 rounded-sm bg-white">
+                    <img src="/assets/images/icons/indomaret.svg" class="h-8 w-14 p-1 rounded-sm bg-white object-cover">
+                    <img src="/assets/images/icons/alfa.svg" class="h-8 w-14 p-1 rounded-sm bg-white object-cover">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/demo.js" defer></script>
+    <script src="/assets/js/demo-data.js?v=2" defer></script>
+    <script src="/assets/js/render.js?v=2" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.DemoRender) window.DemoRender.initCategories();
+        });
+    </script>
+</body>
+</html>
